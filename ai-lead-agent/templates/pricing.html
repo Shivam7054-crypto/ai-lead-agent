@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - AI Lead Agent{% endblock %}
+
+{% block content %}
+<!-- Pricing Header -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="display-4 fw-bold mb-3">Simple, Transparent Pricing</h1>
+                <p class="lead text-muted">
+                    Choose the perfect plan for your business. All plans include our core AI lead generation features.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Cards -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            {% for plan in plans %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card pricing-card h-100 {% if plan.plan_name == 'Professional' %}featured{% endif %}">
+                    <div class="card-body text-center p-4">
+                        <h5 class="fw-bold mb-3">{{ plan.plan_name }}</h5>
+                        <div class="mb-3">
+                            <span class="display-4 fw-bold">${{ plan.price|int }}</span>
+                            <span class="text-muted">/month</span>
+                        </div>
+                        <p class="text-muted mb-4">{{ plan.monthly_leads }} leads per month</p>
+                        
+                        <ul class="list-unstyled mb-4 text-start">
+                            {% for feature in plan.features.split(', ') %}
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>{{ feature }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        
+                        <button class="btn {% if plan.plan_name == 'Professional' %}btn-primary{% else %}btn-outline-primary{% endif %} w-100" 
+                                onclick="subscribeToPlan('{{ plan.paddle_plan_id }}', '{{ plan.plan_name }}', {{ plan.price }})">
+                            <span class="btn-text">Choose {{ plan.plan_name }}</span>
+                            <div class="loading-spinner"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- FAQ Section -->
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <h3 class="text-center mb-4">Frequently Asked Questions</h3>
+                
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq1">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                How accurate are the generated leads?
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Our AI technology achieves 95% accuracy in lead qualification by analyzing multiple data sources 
+                                and market trends. Each lead includes verified contact information and detailed business insights.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                Can I cancel my subscription anytime?
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, you can cancel your subscription at any time. There are no long-term contracts or cancellation fees. 
+                                Your subscription will remain active until the end of your current billing period.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We accept all major credit cards, debit cards, and digital wallets through our secure payment processor Paddle. 
+                                All transactions are encrypted and secure.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                Do unused leads roll over to the next month?
+                            </button>
+                        </h2>
+                        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Unused leads do not roll over to the next month. Each plan provides a fresh allocation of leads 
+                                at the beginning of each billing cycle to ensure you always get the most up-to-date market data.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq5">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                                Is there a free trial available?
+                            </button>
+                        </h2>
+                        <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes! You can sign up for a free account to test our platform. Free accounts include access to 
+                                generate sample leads and explore our dashboard features before choosing a paid plan.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">Ready to Start Generating Leads?</h2>
+                <p class="lead mb-4">
+                    Join thousands of businesses using AI Lead Agent to accelerate their growth.
+                </p>
+                <a href="/register" class="btn btn-light btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Start Free Trial
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Paddle.js -->
+<script src="https://cdn.paddle.com/paddle/paddle.js"></script>
+
+<script>
+    // Initialize Paddle
+    Paddle.Setup({
+        vendor: parseInt('{{ paddle_vendor_id }}') || 12345  // Replace with actual vendor ID
+    });
+    
+    function subscribeToPlan(planId, planName, price) {
+        // Check if user is logged in
+        fetch('/api/user/check-auth')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.authenticated) {
+                    // Redirect to registration with plan info
+                    window.location.href = `/register?plan=${planId}&name=${planName}&price=${price}`;
+                    return;
+                }
+                
+                // User is logged in, proceed with Paddle checkout
+                Paddle.Checkout.open({
+                    product: planId,
+                    email: data.email,
+                    successCallback: function(data) {
+                        // Handle successful subscription
+                        showAlert('Subscription successful! Welcome to ' + planName + ' plan.', 'success');
+                        setTimeout(() => {
+                            window.location.href = '/dashboard';
+                        }, 2000);
+                    },
+                    closeCallback: function(data) {
+                        // Handle checkout close
+                        if (data) {
+                            console.log('Checkout closed:', data);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error checking auth:', error);
+                showAlert('Please log in to subscribe to a plan.', 'warning');
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 2000);
+            });
+    }
+    
+    // Handle URL parameters for plan selection
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedPlan = urlParams.get('plan');
+        
+        if (selectedPlan) {
+            // Highlight the selected plan
+            const planCards = document.querySelectorAll('.pricing-card');
+            planCards.forEach(card => {
+                const button = card.querySelector('button');
+                if (button && button.onclick.toString().includes(selectedPlan)) {
+                    card.classList.add('border-primary');
+                    card.style.transform = 'scale(1.02)';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
+

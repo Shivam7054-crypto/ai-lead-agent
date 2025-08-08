@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - AI Lead Agent{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold">Create Your Account</h2>
+                            <p class="text-muted">Start generating qualified leads today</p>
+                        </div>
+                        
+                        <form id="registerForm">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required minlength="6">
+                                <div class="form-text">Password must be at least 6 characters long.</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> 
+                                    and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 mb-3" id="registerBtn">
+                                <span class="btn-text">Create Account</span>
+                                <div class="loading-spinner"></div>
+                            </button>
+                        </form>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">
+                                Already have an account? 
+                                <a href="/login" class="text-decoration-none">Sign in here</a>
+                            </p>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="text-center">
+                            <small class="text-muted">
+                                By signing up, you'll get access to our free trial with sample lead generation.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const agreeTerms = document.getElementById('agreeTerms').checked;
+        
+        // Validation
+        if (!email || !password || !confirmPassword) {
+            showAlert('Please fill in all fields.', 'warning');
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            showAlert('Passwords do not match.', 'warning');
+            return;
+        }
+        
+        if (password.length < 6) {
+            showAlert('Password must be at least 6 characters long.', 'warning');
+            return;
+        }
+        
+        if (!agreeTerms) {
+            showAlert('Please agree to the Terms of Service and Privacy Policy.', 'warning');
+            return;
+        }
+        
+        showLoading('registerBtn');
+        
+        fetch('/api/user/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            hideLoading('registerBtn');
+            
+            if (data.error) {
+                showAlert(data.error, 'danger');
+            } else {
+                showAlert('Account created successfully! Redirecting...', 'success');
+                
+                // Check if there's a plan to subscribe to
+                const urlParams = new URLSearchParams(window.location.search);
+                const planId = urlParams.get('plan');
+                
+                if (planId) {
+                    // Redirect to pricing with plan selection
+                    setTimeout(() => {
+                        window.location.href = `/pricing?plan=${planId}`;
+                    }, 1500);
+                } else {
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = data.redirect || '/dashboard';
+                    }, 1500);
+                }
+            }
+        })
+        .catch(error => {
+            hideLoading('registerBtn');
+            console.error('Error:', error);
+            showAlert('An error occurred. Please try again.', 'danger');
+        });
+    });
+    
+    // Password confirmation validation
+    document.getElementById('confirmPassword').addEventListener('input', function() {
+        const password = document.getElementById('password').value;
+        const confirmPassword = this.value;
+        
+        if (confirmPassword && password !== confirmPassword) {
+            this.setCustomValidity('Passwords do not match');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+    
+    // Auto-focus email field
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('email').focus();
+        
+        // Pre-fill plan info if coming from pricing
+        const urlParams = new URLSearchParams(window.location.search);
+        const planName = urlParams.get('name');
+        const planPrice = urlParams.get('price');
+        
+        if (planName && planPrice) {
+            const planInfo = document.createElement('div');
+            planInfo.className = 'alert alert-info';
+            planInfo.innerHTML = `
+                <i class="fas fa-info-circle me-2"></i>
+                You'll be subscribed to the <strong>${planName}</strong> plan ($${planPrice}/month) after registration.
+            `;
+            
+            const form = document.getElementById('registerForm');
+            form.parentNode.insertBefore(planInfo, form);
+        }
+    });
+</script>
+{% endblock %}
+

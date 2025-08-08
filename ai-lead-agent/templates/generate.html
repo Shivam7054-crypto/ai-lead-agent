@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Leads - AI Lead Agent{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex align-items-center">
+                    <a href="/dashboard" class="btn btn-outline-secondary me-3">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <div>
+                        <h1 class="h3 mb-1">Generate Qualified Leads</h1>
+                        <p class="text-muted mb-0">Fill in your requirements to generate targeted business leads.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- Lead Generation Form -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Lead Generation Criteria</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="generateLeadsForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="businessType" class="form-label">Business Type *</label>
+                                    <select class="form-control" id="businessType" name="business_type" required>
+                                        <option value="">Select business type...</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Real Estate">Real Estate</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Retail">Retail</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Consulting">Consulting</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="E-commerce">E-commerce</option>
+                                        <option value="Food & Beverage">Food & Beverage</option>
+                                        <option value="Construction">Construction</option>
+                                        <option value="Legal Services">Legal Services</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="targetAudience" class="form-label">Target Audience *</label>
+                                    <input type="text" class="form-control" id="targetAudience" name="target_audience" 
+                                           placeholder="e.g., Small businesses, Startups, Enterprise companies" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="location" class="form-label">Location *</label>
+                                    <input type="text" class="form-control" id="location" name="location" 
+                                           placeholder="e.g., New York, USA or Global" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="budgetRange" class="form-label">Budget Range *</label>
+                                    <select class="form-control" id="budgetRange" name="budget_range" required>
+                                        <option value="">Select budget range...</option>
+                                        <option value="$1,000 - $5,000">$1,000 - $5,000</option>
+                                        <option value="$5,000 - $10,000">$5,000 - $10,000</option>
+                                        <option value="$10,000 - $25,000">$10,000 - $25,000</option>
+                                        <option value="$25,000 - $50,000">$25,000 - $50,000</option>
+                                        <option value="$50,000 - $100,000">$50,000 - $100,000</option>
+                                        <option value="$100,000+">$100,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="additionalNotes" class="form-label">Additional Requirements (Optional)</label>
+                                    <textarea class="form-control" id="additionalNotes" name="additional_notes" rows="3" 
+                                              placeholder="Any specific requirements or preferences for the leads..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        This will generate approximately 10 qualified leads
+                                    </small>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">
+                                    <span class="btn-text">
+                                        <i class="fas fa-magic me-2"></i>Generate Leads
+                                    </span>
+                                    <div class="loading-spinner"></div>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Usage Status -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">Usage Status</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="usageStatus">
+                            <div class="text-center">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                                <small class="text-muted ms-2">Loading...</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tips -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Tips for Better Results</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="fas fa-lightbulb text-warning me-2"></i>
+                                <small>Be specific about your target audience</small>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-lightbulb text-warning me-2"></i>
+                                <small>Include geographic preferences</small>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-lightbulb text-warning me-2"></i>
+                                <small>Set realistic budget ranges</small>
+                            </li>
+                            <li class="mb-0">
+                                <i class="fas fa-lightbulb text-warning me-2"></i>
+                                <small>Use industry-specific terms</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="row mt-4" id="resultsSection" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Generated Leads</h5>
+                        <button class="btn btn-success" id="downloadPdfBtn" style="display: none;">
+                            <i class="fas fa-download me-2"></i>Download PDF Report
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="leadsResults"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentLeadId = null;
+    
+    // Load usage status
+    function loadUsageStatus() {
+        fetch('/api/user/subscription-status')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.error) {
+                    displayUsageStatus(data);
+                }
+            })
+            .catch(error => {
+                console.error('Error loading usage status:', error);
+                document.getElementById('usageStatus').innerHTML = `
+                    <small class="text-danger">Error loading usage status</small>
+                `;
+            });
+    }
+    
+    function displayUsageStatus(data) {
+        const container = document.getElementById('usageStatus');
+        
+        if (data.monthly_limit > 0) {
+            const used = data.leads_generated_this_month || 0;
+            const total = data.monthly_limit;
+            const remaining = data.remaining_leads;
+            const percentage = (used / total) * 100;
+            
+            container.innerHTML = `
+                <div class="mb-2">
+                    <small class="text-muted">Monthly Usage</small>
+                    <div class="progress mt-1">
+                        <div class="progress-bar" role="progressbar" style="width: ${percentage}%"></div>
+                    </div>
+                    <small class="text-muted">${used} of ${total} leads used</small>
+                </div>
+                <div class="text-center">
+                    <span class="badge bg-${remaining > 0 ? 'success' : 'warning'} fs-6">
+                        ${remaining} leads remaining
+                    </span>
+                </div>
+            `;
+        } else {
+            container.innerHTML = `
+                <div class="text-center">
+                    <span class="badge bg-success fs-6">Unlimited leads</span>
+                </div>
+            `;
+        }
+        
+        // Disable form if no leads remaining
+        if (data.remaining_leads === 0 && data.monthly_limit > 0) {
+            const form = document.getElementById('generateLeadsForm');
+            const inputs = form.querySelectorAll('input, select, textarea, button');
+            inputs.forEach(input => input.disabled = true);
+            
+            container.innerHTML += `
+                <div class="alert alert-warning mt-3 mb-0">
+                    <small>
+                        <i class="fas fa-exclamation-triangle me-1"></i>
+                        Monthly limit reached. <a href="/pricing">Upgrade your plan</a> to generate more leads.
+                    </small>
+                </div>
+            `;
+        }
+    }
+    
+    // Handle form submission
+    document.getElementById('generateLeadsForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData);
+        
+        // Validation
+        if (!data.business_type || !data.target_audience || !data.location || !data.budget_range) {
+            showAlert('Please fill in all required fields.', 'warning');
+            return;
+        }
+        
+        showLoading('generateBtn');
+        
+        fetch('/api/leads/generate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            hideLoading('generateBtn');
+            
+            if (data.error) {
+                if (data.subscription_required) {
+                    showAlert(data.error + ' <a href="/pricing" class="alert-link">Upgrade now</a>', 'warning');
+                } else {
+                    showAlert(data.error, 'danger');
+                }
+            } else {
+                currentLeadId = data.lead_id;
+                displayLeadsResults(data);
+                showAlert(`Successfully generated ${data.leads_count} qualified leads!`, 'success');
+                
+                // Refresh usage status
+                loadUsageStatus();
+            }
+        })
+        .catch(error => {
+            hideLoading('generateBtn');
+            console.error('Error:', error);
+            showAlert('An error occurred while generating leads. Please try again.', 'danger');
+        });
+    });
+    
+    function displayLeadsResults(data) {
+        const resultsSection = document.getElementById('resultsSection');
+        const leadsResults = document.getElementById('leadsResults');
+        const downloadBtn = document.getElementById('downloadPdfBtn');
+        
+        let html = `
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle me-2"></i>
+                Successfully generated <strong>${data.leads_count} qualified leads</strong> for your criteria.
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Industry</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        data.leads_data.forEach(lead => {
+            html += `
+                <tr>
+                    <td><strong>${lead.company_name || 'N/A'}</strong></td>
+                    <td>${lead.contact_person || 'N/A'}</td>
+                    <td>${lead.email || 'N/A'}</td>
+                    <td>${lead.phone || 'N/A'}</td>
+                    <td>${lead.industry || 'N/A'}</td>
+                    <td>
+                        <span class="badge bg-${lead.lead_score >= 8 ? 'success' : lead.lead_score >= 6 ? 'warning' : 'secondary'}">
+                            ${lead.lead_score || 'N/A'}/10
+                        </span>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        html += `
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="text-center mt-3">
+                <p class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Download the complete PDF report for detailed lead information including pain points, budgets, and decision timelines.
+                </p>
+            </div>
+        `;
+        
+        leadsResults.innerHTML = html;
+        resultsSection.style.display = 'block';
+        downloadBtn.style.display = 'inline-block';
+        
+        // Scroll to results
+        resultsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // Handle PDF download
+    document.getElementById('downloadPdfBtn').addEventListener('click', function() {
+        if (currentLeadId) {
+            window.open(`/api/leads/download-pdf/${currentLeadId}`, '_blank');
+        }
+    });
+    
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+        loadUsageStatus();
+    });
+</script>
+{% endblock %}
+
