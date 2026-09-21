@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reserve a stay | Maison Solenne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header solid">
+      <div class="nav-inner">
+        <a class="logo" href="index.html">Maison Solenne <small>Carmel · Est. 1928</small></a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+        <ul class="nav-links">
+          <li><a href="index.html">Stay</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="dining.html">Dining</a></li>
+          <li><a href="experiences.html">Experiences</a></li>
+          <li><a class="nav-cta active" href="booking.html">Reserve</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="hero page-hero booking">
+      <div class="hero-copy">
+        <p class="eyebrow">Reservations</p>
+        <h1>Tell us when you would like the house</h1>
+      </div>
+    </section>
+
+    <section>
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Concierge</p>
+          <h2>We confirm by email the same day.</h2>
+          <p>
+            This is a request, not a live inventory hold. Weekend Ocean Suites often book six weeks ahead. For
+            same-week stays, call +1 (831) 555-1928.
+          </p>
+          <div class="meta-row">
+            <div><strong>3 pm</strong> check-in</div>
+            <div><strong>11 am</strong> check-out</div>
+          </div>
+          <div class="map-placeholder">
+            <div>
+              <p class="eyebrow" style="color: #f6f1e8">Find us</p>
+              <p>14 Cypress Lane<br />Carmel-by-the-Sea, CA</p>
+            </div>
+          </div>
+        </div>
+        <form class="form-card" id="booking-form" novalidate>
+          <p class="notice" id="booking-notice" role="status"></p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="checkin">Check in</label>
+              <input id="checkin" name="checkin" type="date" required />
+            </div>
+            <div class="field">
+              <label for="checkout">Check out</label>
+              <input id="checkout" name="checkout" type="date" required />
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests">
+                <option>1 guest</option>
+                <option selected>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="room">Room</label>
+              <select id="room" name="room">
+                <option>Garden Room</option>
+                <option>Ocean Suite</option>
+                <option>Cypress Residence</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="notes">Notes for the house</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="Anniversary, late arrival, dietary notes…"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-gold" type="submit">Send request</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="index.html">Maison Solenne <small>Carmel-by-the-Sea</small></a>
+          <p style="margin-top: 1rem">stay@maisonsolenne.com · +1 (831) 555-1928</p>
+        </div>
+        <div><p class="eyebrow">House</p><p><a href="rooms.html">Rooms</a><br /><a href="dining.html">Dining</a></p></div>
+        <div><p class="eyebrow">Visit</p><p>Check-in 3:00 pm · Check-out 11:00 am</p></div>
+        <div><p class="eyebrow">Spa</p><p><a href="experiences.html">Experiences</a></p></div>
+      </div>
+      <div class="container legal"><span>© <span data-year></span> Maison Solenne</span><span>Fictional property</span></div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const room = params.get("room");
+      const checkin = params.get("checkin");
+      const checkout = params.get("checkout");
+      const guests = params.get("guests");
+      if (room) {
+        const select = document.querySelector("[name=room]");
+        if (select) select.value = room;
+      }
+      if (checkin) document.querySelector("[name=checkin]").value = checkin;
+      if (checkout) document.querySelector("[name=checkout]").value = checkout;
+      if (guests) {
+        const select = document.querySelector("[name=guests]");
+        if (select) select.value = guests;
+      }
+    </script>
+  </body>
+</html>
