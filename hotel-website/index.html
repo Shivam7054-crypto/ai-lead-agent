@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maison Solenne | Coastal Hotel in Carmel</title>
+    <meta
+      name="description"
+      content="Maison Solenne is a 32-room coastal hotel in Carmel-by-the-Sea with ocean suites, a wood-fired kitchen, and a cedar spa."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="logo" href="index.html">Maison Solenne <small>Carmel · Est. 1928</small></a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+        <ul class="nav-links">
+          <li><a class="active" href="index.html">Stay</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="dining.html">Dining</a></li>
+          <li><a href="experiences.html">Experiences</a></li>
+          <li><a class="nav-cta" href="booking.html">Reserve</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Pacific House Hotel</p>
+        <h1>Quiet luxury on the Carmel coast</h1>
+        <p>
+          Thirty-two rooms above cypress and tide pools. Breakfast at first light, cedar steam in the afternoon,
+          and a table that cooks from the day’s market.
+        </p>
+      </div>
+    </section>
+
+    <form class="booking-bar" action="booking.html" method="get">
+      <div class="field">
+        <label for="checkin">Check in</label>
+        <input id="checkin" name="checkin" type="date" required />
+      </div>
+      <div class="field">
+        <label for="checkout">Check out</label>
+        <input id="checkout" name="checkout" type="date" required />
+      </div>
+      <div class="field">
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests">
+          <option>1 guest</option>
+          <option selected>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="room">Room</label>
+        <select id="room" name="room">
+          <option>Garden Room</option>
+          <option>Ocean Suite</option>
+          <option>Cypress Residence</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" type="submit">Check dates</button>
+    </form>
+
+    <section>
+      <div class="container split">
+        <img
+          src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80"
+          alt="Sunlit hotel lobby with stone floors and a floral arrangement"
+        />
+        <div>
+          <p class="eyebrow">The house</p>
+          <div class="section-head">
+            <h2>A restored 1928 inn, still run like a private home.</h2>
+            <p>
+              Maison Solenne sits on a bluff between Carmel Beach and Point Lobos. Original oak floors, linen
+              drapery, and a garden of rosemary and citrus. Staff know the tide chart as well as the wine list.
+            </p>
+          </div>
+          <div class="meta-row">
+            <div><strong>32</strong> rooms &amp; suites</div>
+            <div><strong>3</strong> acres of garden</div>
+            <div><strong>1</strong> wood-fired kitchen</div>
+          </div>
+          <a class="btn btn-ghost" href="rooms.html">View rooms</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Sleep</p>
+          <h2>Rooms facing garden, cypress, or open water.</h2>
+        </div>
+        <div class="rooms-grid">
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80"
+              alt="Garden room with linen bedding and morning light"
+            />
+            <div class="body">
+              <p class="price">From $420</p>
+              <h3>Garden Room</h3>
+              <p>King bed, private patio, and a clawfoot bath. Quietest rooms in the house.</p>
+              <div class="chips"><span>32 m²</span><span>Garden</span><span>King</span></div>
+              <a class="btn btn-gold" href="booking.html?room=Garden%20Room">Reserve</a>
+            </div>
+          </article>
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80"
+              alt="Ocean suite with a sitting area and sea view"
+            />
+            <div class="body">
+              <p class="price">From $680</p>
+              <h3>Ocean Suite</h3>
+              <p>Separate sitting room, soaking tub, and a balcony over the kelp forest.</p>
+              <div class="chips"><span>58 m²</span><span>Ocean</span><span>King + sofa</span></div>
+              <a class="btn btn-gold" href="booking.html?room=Ocean%20Suite">Reserve</a>
+            </div>
+          </article>
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80"
+              alt="Residence terrace beside a still pool"
+            />
+            <div class="body">
+              <p class="price">From $1,140</p>
+              <h3>Cypress Residence</h3>
+              <p>Two bedrooms, a kitchen, and a private plunge pool among the trees.</p>
+              <div class="chips"><span>110 m²</span><span>2 BR</span><span>Plunge pool</span></div>
+              <a class="btn btn-gold" href="booking.html?room=Cypress%20Residence">Reserve</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="container">
+        <p class="eyebrow">Guest book</p>
+        <blockquote>We came for two nights and left with the tide still in our heads.</blockquote>
+        <p>Mira &amp; Tomas · Lisbon</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The grounds</p>
+          <h2>Kitchen, spa, and a path down to the cove.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80"
+              alt="Restaurant table set for dinner"
+            />
+            <div class="body">
+              <h3>Table Solenne</h3>
+              <p>Wood-fired California cooking. Catch of the day, Carmel Valley wine, citrus from the garden.</p>
+              <a class="btn btn-ghost" href="dining.html">See the menu</a>
+            </div>
+          </article>
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=80"
+              alt="Spa treatment room with warm lighting"
+            />
+            <div class="body">
+              <h3>Cedar House Spa</h3>
+              <p>Steam, stone, and slow treatments with coastal botanicals. Open to overnight guests.</p>
+              <a class="btn btn-ghost" href="experiences.html">Plan a treatment</a>
+            </div>
+          </article>
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=80"
+              alt="Coastline at dusk"
+            />
+            <div class="body">
+              <h3>Cove walks</h3>
+              <p>A private stair to the sand. Dawn yoga on the lawn. Bikes for the 17-Mile Drive.</p>
+              <a class="btn btn-ghost" href="experiences.html">Explore</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="index.html">Maison Solenne <small>Carmel-by-the-Sea</small></a>
+          <p style="margin-top: 1rem; max-width: 32ch">
+            14 Cypress Lane, Carmel, CA 93921 · +1 (831) 555-1928 · stay@maisonsolenne.com
+          </p>
+        </div>
+        <div>
+          <p class="eyebrow">Visit</p>
+          <p>Check-in 3:00 pm<br />Check-out 11:00 am<br />Pets by arrangement</p>
+        </div>
+        <div>
+          <p class="eyebrow">House</p>
+          <p><a href="rooms.html">Rooms</a><br /><a href="dining.html">Dining</a><br /><a href="experiences.html">Spa</a></p>
+        </div>
+        <div>
+          <p class="eyebrow">Reserve</p>
+          <p><a href="booking.html">Request a stay</a><br />Concierge daily 7–10</p>
+        </div>
+      </div>
+      <div class="container legal">
+        <span>© <span data-year></span> Maison Solenne. A fictional hotel for this website.</span>
+        <span>Quiet hours after 10 pm</span>
+      </div>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>
